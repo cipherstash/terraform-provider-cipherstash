@@ -64,7 +64,7 @@ if [ -z "${CS_TEST_POSTGRES_URL:-}" ]; then
 fi
 go test -race ./internal/eql -run Postgres -count=1
 # The upgrade model runs Terraform per step, so bound rapid's budget: 10 random
-# traces of about 10 actions, after its fixed traces of every upgrade path.
+# traces of about 10 actions, after its fixed upgrade traces.
 TF_ACC= go test -race ./internal/provider -run Postgres -count=1 -rapid.checks=10 -rapid.steps=10
 '''
 

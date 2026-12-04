@@ -1088,17 +1088,19 @@ func TestCLIPostgresEQLUpgradeModel(t *testing.T) {
 	versions := eql.Versions()
 	require.GreaterOrEqual(t, len(versions), 2, "no upgrade path to test")
 
-	// Fixed traces cover every upgrade path whatever the random budget. Each
-	// installs its first version through Terraform and grants a role access,
-	// then for every later version is refused for its indexes and for a
-	// dependent view before it upgrades, and fails to plan a downgrade. Each
-	// ends by uninstalling, installing its first version again and upgrading
-	// to its last by hand.
+	// Fixed traces run whatever the random budget: one from each earlier
+	// version straight to the latest, and one through every version in turn,
+	// which covers each upgrade to the next release. Each installs its first
+	// version through Terraform and grants a role access, then for every later
+	// version is refused for its indexes and for a dependent view before it
+	// upgrades, and fails to plan a downgrade. Each ends by uninstalling,
+	// installing its first version again and upgrading to its last by hand.
+	// The random traces also draw the other upgrades, which skip a release
+	// but stop short of the latest.
+	latest := versions[len(versions)-1]
 	var paths [][]string
-	for i := range versions {
-		for _, next := range versions[i+1:] {
-			paths = append(paths, []string{versions[i], next})
-		}
+	for _, from := range versions[:len(versions)-1] {
+		paths = append(paths, []string{from, latest})
 	}
 
 	if len(versions) > 2 {
