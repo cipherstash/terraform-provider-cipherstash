@@ -148,7 +148,7 @@ The lookup returns the client's `name`, `description`, and all granted `keyset_i
 
 ### Install EQL v4
 
-`cipherstash_eql_v4` installs EQL v4 into the database named by `database`, on the server from the provider's `database` settings. `version` must be a version compiled into the provider, such as `go-0.1.0-rc.7`; the provider contains each version's `eql-v4-install.sql` and `eql-v4-uninstall.sql` release assets byte for byte and checks them against their SHA-256 digests. The provider contains every release candidate from go-0.1.0-rc.1 on, so an installation on any of them can upgrade in place to a later one.
+`cipherstash_eql_v4` installs EQL v4 into the database named by `database`, on the server from the provider's `database` settings. `version` must be a version compiled into the provider, such as `go-0.1.0-rc.7`; the provider contains each version's `eql-v4-install.sql` and `eql-v4-uninstall.sql` release assets, compressed, and checks them against the SHA-256 digests of the release assets before running them. The provider contains every release candidate from go-0.1.0-rc.1 on, so an installation on any of them can upgrade in place to a later one.
 
 ```hcl
 resource "postgresql_extension" "pgcrypto" {

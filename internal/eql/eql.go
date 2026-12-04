@@ -3,7 +3,8 @@
 //
 // The installers and uninstallers are the eql-v4-install.sql and
 // eql-v4-uninstall.sql assets attached to cipherstash/stack Go releases, checked
-// in byte for byte under bundles/<version>/ and listed in releases.json. Each
+// in gzip-compressed under bundles/<version>/ and listed in releases.json with
+// the SHA-256 of the release asset. Each
 // installer drops and re-creates the eql_v4 and eql_v4_internal schemas, so
 // Install only ever runs against a database without EQL v4, and Upgrade
 // captures and restores what depends on them.
@@ -12,6 +13,8 @@
 package eql
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/sha256"
 	"embed"
@@ -19,6 +22,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"regexp"
 	"slices"
 	"strings"
@@ -34,7 +38,7 @@ const (
 	InternalSchema = "eql_v4_internal"
 )
 
-//go:embed bundles/*/eql-v4-install.sql bundles/*/eql-v4-uninstall.sql
+//go:embed bundles/*/eql-v4-install.sql.gz bundles/*/eql-v4-uninstall.sql.gz
 var bundles embed.FS
 
 // releases.json lists each compiled-in installer. It is JSON so that release
@@ -194,9 +198,20 @@ func SHA256(version string) (string, bool) {
 	return r.InstallSQLSHA256, i >= 0
 }
 
-// bundle reads a compiled-in script and checks it against its digest.
+// bundle decompresses a compiled-in script and checks it against the digest
+// of the release asset.
 func bundle(version, name, digest string) (string, error) {
-	script, err := bundles.ReadFile("bundles/" + version + "/" + name)
+	compressed, err := bundles.ReadFile("bundles/" + version + "/" + name + ".gz")
+	if err != nil {
+		return "", fmt.Errorf("eql: read %s: %w", name, err)
+	}
+
+	zr, err := gzip.NewReader(bytes.NewReader(compressed))
+	if err != nil {
+		return "", fmt.Errorf("eql: read %s: %w", name, err)
+	}
+
+	script, err := io.ReadAll(zr)
 	if err != nil {
 		return "", fmt.Errorf("eql: read %s: %w", name, err)
 	}

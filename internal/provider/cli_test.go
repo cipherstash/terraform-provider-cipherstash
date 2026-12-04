@@ -1,9 +1,12 @@
 package provider
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"crypto/rand"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/exec"
@@ -937,7 +940,11 @@ CREATE INDEX encrypted_name_match ON encrypted USING gin (eql_v4.match_term(name
 func handInstall(t rapid.TB, db *pgx.Conn, version string) {
 	t.Helper()
 
-	script, err := os.ReadFile(filepath.Join("..", "eql", "bundles", version, "eql-v4-install.sql"))
+	compressed, err := os.ReadFile(filepath.Join("..", "eql", "bundles", version, "eql-v4-install.sql.gz"))
+	require.NoError(t, err)
+	zr, err := gzip.NewReader(bytes.NewReader(compressed))
+	require.NoError(t, err)
+	script, err := io.ReadAll(zr)
 	require.NoError(t, err)
 	_, err = db.PgConn().Exec(context.Background(), "SET search_path = public;\n"+string(script)).ReadAll()
 	require.NoError(t, err)

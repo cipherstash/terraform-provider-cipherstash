@@ -3,13 +3,11 @@ package eql
 import (
 	"context"
 	"crypto/rand"
-	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
-	"path"
 	"slices"
 	"strings"
 	"testing"
@@ -30,11 +28,8 @@ func TestBundlesMatchDigests(t *testing.T) {
 		require.GreaterOrEqual(t, i, 0, "bundles/%s has no manifest entry", dir.Name())
 
 		for name, digest := range map[string]string{"eql-v4-install.sql": r.InstallSQLSHA256, "eql-v4-uninstall.sql": r.UninstallSQLSHA256} {
-			script, err := bundles.ReadFile(path.Join("bundles", dir.Name(), name))
-			require.NoError(t, err)
-
-			sum := sha256.Sum256(script)
-			require.Equal(t, digest, hex.EncodeToString(sum[:]), "bundles/%s/%s does not match its digest", dir.Name(), name)
+			_, err := bundle(dir.Name(), name, digest)
+			require.NoError(t, err, "bundles/%s/%s.gz", dir.Name(), name)
 		}
 
 		embedded[dir.Name()] = true
