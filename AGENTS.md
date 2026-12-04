@@ -5,7 +5,7 @@ Terraform provider for CipherStash plus the public Go packages it uses. It is in
 ## Layout
 
 - `internal/provider`: the provider, its resources and data source, and the offline test suite. `main.go` serves it.
-- `internal/eql`: the EQL v4 installers and uninstallers, compiled in from `bundles/<version>/eql-v4-install.sql` and `eql-v4-uninstall.sql` (byte-for-byte release assets, listed with their release tags and SHA-256 digests in `releases.json`, which a test checks). Until cipherstash/stack has a stable Go release, ship only the latest release candidate and the one before it: adding a release removes the oldest bundle (both files) and its manifest entry, and the SQL that inspects, installs and uninstalls them.
+- `internal/eql`: the EQL v4 installers and uninstallers, compiled in from `bundles/<version>/eql-v4-install.sql` and `eql-v4-uninstall.sql` (byte-for-byte release assets, listed with their release tags and SHA-256 digests in `releases.json`, which a test checks). Ship every release from go-0.1.0-rc.1 on, so any installation the provider made can upgrade in place: adding a release adds its bundle and manifest entry and removes none. Remove a bundle only when the user asks, together with its manifest entry and any SQL that exists only to inspect, install or uninstall it.
 - `examples/`: complete Terraform configurations. `templates/guides/` holds the guides tfplugindocs renders into `docs/guides/`; a guide embeds an example with `{{ tffile "examples/<name>/main.tf" }}`.
 - `pkg/stack/auth` and `pkg/stack/manage`: public packages that other projects also import. `pkg/stack` has its own AGENTS.md.
 - `docs/`: generated from the schema descriptions. Never edit it by hand.

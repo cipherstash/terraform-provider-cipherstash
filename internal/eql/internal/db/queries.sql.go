@@ -165,6 +165,9 @@ WHERE NOT EXISTS (SELECT FROM eql WHERE eql.oid = x.namespace)
   AND NOT (x.classid = 'pg_operator'::regclass AND EXISTS (
     SELECT FROM pg_catalog.pg_operator o JOIN pg_catalog.pg_proc p ON p.oid = o.oprcode
     WHERE o.oid = x.objid AND p.pronamespace IN (SELECT oid FROM eql)))
+  AND NOT (x.classid = 'pg_cast'::regclass AND EXISTS (
+    SELECT FROM pg_catalog.pg_cast c JOIN pg_catalog.pg_proc p ON p.oid = c.castfunc
+    WHERE c.oid = x.objid AND p.pronamespace IN (SELECT oid FROM eql)))
   AND NOT (x.classid = 'pg_constraint'::regclass AND EXISTS (
     SELECT FROM pg_catalog.pg_constraint c JOIN pg_catalog.pg_type t ON t.oid = c.contypid
     WHERE c.oid = x.objid AND c.conname = 'eql_ore_unavailable'
@@ -185,8 +188,9 @@ type DependentsRow struct {
 // drop. It follows pg_depend from the two schemas, and from part of an object,
 // such as a view's rule, to the whole object, and names whole objects only. It
 // ignores what the installer itself creates outside the schemas: operators
-// whose function is in an EQL schema, and the eql_ore_unavailable constraints
-// it adds to the domains in public without the ORE operator class. It also
+// and casts whose function is in an EQL schema (go-0.1.0-rc.1 creates a cast
+// from public.eql_v4_json_search), and the eql_ore_unavailable constraints it
+// adds to the domains in public without the ORE operator class. It also
 // ignores default privileges in the schemas, which are grants rather than
 // objects that use EQL. For an index that an upgrade can rebuild, it also
 // returns the index's name.

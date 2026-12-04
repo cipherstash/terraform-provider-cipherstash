@@ -1,5 +1,23 @@
 [
   {
+    "eqlVersion": "go-0.1.0-rc.1",
+    "releaseTag": "languages/golang/v0.1.0-rc.1",
+    "installSqlSha256": "99271a5abf876f4742813c345fb2436e9d3474367a301c307ef32e7b8503bb4d",
+    "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
+  },
+  {
+    "eqlVersion": "go-0.1.0-rc.2",
+    "releaseTag": "languages/golang/v0.1.0-rc.2",
+    "installSqlSha256": "90c0542e46e9706088e1f08eb9695b6b65858e4cd2347561eed81c1599a3ca41",
+    "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
+  },
+  {
+    "eqlVersion": "go-0.1.0-rc.3",
+    "releaseTag": "languages/golang/v0.1.0-rc.3",
+    "installSqlSha256": "58f96a4dc78e12aa4ff29124534e49197967bce2fca8fecb5ea0942ca68b9f3e",
+    "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
+  },
+  {
     "eqlVersion": "go-0.1.0-rc.4",
     "releaseTag": "languages/golang/v0.1.0-rc.4",
     "installSqlSha256": "ef8c44f57f3a7d7f83e6ebd5f8c479cb6243e862af0ff3132d30ff1c68b831f3",
@@ -9,6 +27,18 @@
     "eqlVersion": "go-0.1.0-rc.5",
     "releaseTag": "languages/golang/v0.1.0-rc.5",
     "installSqlSha256": "a8de4794483153f40b941b460012a91295464e383f73b30af0b769b61754c511",
+    "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
+  },
+  {
+    "eqlVersion": "go-0.1.0-rc.6",
+    "releaseTag": "languages/golang/v0.1.0-rc.6",
+    "installSqlSha256": "90940474b8992f17d399682e31ec4325b38b87d2008e0bd502110c6013e9e792",
+    "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
+  },
+  {
+    "eqlVersion": "go-0.1.0-rc.7",
+    "releaseTag": "languages/golang/v0.1.0-rc.7",
+    "installSqlSha256": "83767238a2b90f44bc6dd8099a92e43187642d8c0d7c123c6ac554f5095619c6",
     "uninstallSqlSha256": "7bd775ce3769e0b1f9fc25e994112218817419523371f5ddc45b0a81db348315"
   }
 ]
